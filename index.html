@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overhead Flight Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <i class="ti ti-plane header-icon" aria-hidden="true"></i>
+      <div>
+        <h1>Overhead Flight Tracker</h1>
+        <p class="header-sub">See what's flying above you right now</p>
+      </div>
+    </div>
+
+    <div class="loc-row">
+      <div class="loc-field">
+        <label for="lat-input">Latitude</label>
+        <input type="number" id="lat-input" placeholder="e.g. 37.7749" step="0.0001" />
+      </div>
+      <div class="loc-field">
+        <label for="lon-input">Longitude</label>
+        <input type="number" id="lon-input" placeholder="e.g. -122.4194" step="0.0001" />
+      </div>
+    </div>
+
+    <div class="radius-row">
+      <label for="radius-range">Search radius</label>
+      <input type="range" id="radius-range" min="10" max="150" step="5" value="50" aria-label="Search radius in km" />
+      <span class="radius-val" id="radius-val">50 km</span>
+    </div>
+
+    <button class="scan-btn primary-btn" id="scan-btn" onclick="startScan()">
+      <i class="ti ti-radar-2" aria-hidden="true"></i> Use my location &amp; scan sky
+    </button>
+    <button class="scan-btn secondary-btn" onclick="manualScan()">
+      <i class="ti ti-search" aria-hidden="true"></i> Scan with entered coordinates
+    </button>
+
+    <div class="status-banner" id="status-banner"></div>
+
+    <div id="results-area" class="hidden">
+      <div class="flights-header">
+        <h2 id="results-count">Flights overhead</h2>
+        <span class="badge badge-blue" id="count-badge">0</span>
+      </div>
+      <div id="flights-list"></div>
+
+      <div class="detail-panel hidden" id="detail-panel">
+        <div class="detail-title" id="detail-title">Flight details</div>
+        <div class="detail-grid" id="detail-grid"></div>
+        <div class="progress-bar-wrap" id="progress-wrap">
+          <div class="pb-label">
+            <span id="pb-origin">Origin</span>
+            <span id="pb-dest">Destination</span>
+          </div>
+          <div class="pb-track">
+            <div class="pb-fill" id="pb-fill" style="width:0%"></div>
+          </div>
+          <div class="pb-desc" id="pb-pct"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
